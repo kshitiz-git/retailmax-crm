@@ -107,8 +107,14 @@ export function parseCustomers(text: string): ParseResult {
   return { rows, errors };
 }
 
+// A text cell that starts with = + - @ tab or CR is run as a formula by Excel and Sheets (CSV injection,
+// OWASP). Such text gets a leading apostrophe; real numbers such as -5 are left alone.
+const FORMULA_START = /^[=+\-@\t\r]/;
+const isNumber = (s: string) => s.trim() !== "" && Number.isFinite(Number(s));
+
 const esc = (v: unknown) => {
-  const s = String(v ?? "");
+  let s = String(v ?? "");
+  if (typeof v === "string" && FORMULA_START.test(s) && !isNumber(s)) s = "'" + s;
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
