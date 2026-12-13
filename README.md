@@ -1,11 +1,25 @@
-# RetailMax CRM — Streamlining Customer Relationships
+# RetailMax CRM
 
-HCLTech Career Shaper Programme · III Year Industry Project · Project No. 27 · Domain: Digital-Data-AI / AIML
+A retail CRM built for the **HCLTech Career Shaper Programme** (industry project, Digital-Data-AI / AIML track, 28 Aug to 3 Oct 2026). It groups customers with RFM segmentation, predicts who is about to churn, runs campaigns, tracks loyalty points and records consent under India's DPDP Act 2023.
 
-A CRM for a retail business with **RFM customer segmentation**, **machine-learning churn prediction**,
-**campaign management**, a **loyalty points programme**, **sales funnel analytics** and a
-**DPDP Act 2023 consent and privacy console**. It runs fully in the browser on the provided
-`dataset.csv`; a Python pipeline cleans the data, extends it to 5,000 rows and trains the churn model.
+**[Open the live demo](https://kshitiz-git.github.io/retailmax-crm/)** · runs fully in the browser, no sign-up
+
+![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-build-646CFF?logo=vite&logoColor=white)
+![Python](https://img.shields.io/badge/Python-scikit--learn-3776AB?logo=python&logoColor=white)
+![Churn model](https://img.shields.io/badge/churn%20model-ROC--AUC%200.81-2b6cb0)
+
+![RetailMax CRM dashboard](docs/figures/app/01-dashboard.png)
+
+A Python pipeline cleans the provided `dataset.csv`, extends it to 4,961 rows and trains the churn model (logistic regression, ROC-AUC 0.81 and recall 0.73 on 993 held-out rows). The app loads the data and the trained model straight into the browser.
+
+| Customer 360 | Churn prediction |
+|---|---|
+| ![Customer 360](docs/figures/app/04-customer-360.png) | ![Churn prediction](docs/figures/app/06-churn.png) |
+
+| Campaign wizard | Privacy and consent |
+|---|---|
+| ![Campaign wizard](docs/figures/app/17-campaign-wizard-audience.png) | ![Privacy console](docs/figures/app/10-privacy.png) |
 
 ## Modules
 
@@ -98,11 +112,15 @@ R and F:
 
 ## Project documents
 
-- [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) — project report
-- [`docs/SYNOPSIS.md`](docs/SYNOPSIS.md) — filled synopsis template
-- [`data/data_dictionary.csv`](data/data_dictionary.csv) — column descriptions
-- [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — 1 min 50 s demo recording script
-- [`docs/figures/app/`](docs/figures/app/) — 25 screenshots of the live app
-- `docs/build/` — scripts that build the Word report, the filled synopsis and the ethics declaration
+- [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md): project report
+- [`docs/SYNOPSIS.md`](docs/SYNOPSIS.md): filled synopsis template
+- [`data/data_dictionary.csv`](data/data_dictionary.csv): column descriptions
+- [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md): the 1 min 50 s demo script (the recorded demo video will be added here)
+- [`docs/figures/app/`](docs/figures/app/): 25 screenshots of the live app
+- `docs/build/`: scripts that build the Word report, the filled synopsis and the ethics declaration
   into `submission/` (for example `python docs/build/build_report_docx.py`; needs `python-docx`)
 - The original HCL brief and synopsis template are kept out of this public repository.
+
+---
+
+Built by [Kshitiz Saxena](https://kshitizsaxena.dev).
